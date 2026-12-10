@@ -26,9 +26,13 @@ const thedivcode = `
 function start() {
     let thediv = document.createElement("div")
     thediv.innerHTML = thedivcode
+    thediv.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", actuallystart)
+    })
     document.body.appendChild(thediv)
 }
 
 function actuallystart() {
-    chrome.runtime.sendMessage({type: "start"});
+    chrome.runtime.sendMessage({ type: "start" })
+        .catch(error => console.error("Could not start the extension", error))
 }
