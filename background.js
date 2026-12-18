@@ -13,12 +13,12 @@ async function main() {
             await chrome.storage.local.set({ "started": true })
             const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true })
             if (!activeTab || activeTab.id === undefined) {
-                throw new Error("No active tab is available for coin injection")
+                throw new Error("Nothing available for injectcoins")
             }
             await init(activeTab.id)
         } else if (msg.type === "newpage") {
             if (!sender.tab || sender.tab.id === undefined) {
-                console.error("The new-page message did not include a tab ID")
+                console.error("No tabid")
                 return
             }
             await init(sender.tab.id)
@@ -35,30 +35,30 @@ async function main() {
     }
 
     async function useupcoin(cid) {
-        const coinIndex = coinids.indexOf(cid)
-        if (cid == null || coinIndex === -1) {
+        const cind = coinids.indexOf(cid)
+        if (cid == null || cind === -1) {
             return { claimed: false, balance: balance }
         }
 
-        coinids[coinIndex] = null
+        coinids[cind] = null
         balance++
         await chrome.storage.local.set({ coinids: coinids, coins: balance })
         console.log("coin!")
         return { claimed: true, balance: balance }
     }
 
-    async function init(tabId) {
+    async function init(tabid) {
         const { started } = await chrome.storage.local.get("started")
         if (started !== true) {
             return
         }
-
-        const newCoinIds = []
+        balance = 0
+        const newcids = []
         for (let i = 0; i <= 10; i++) {
-            newCoinIds.push(await generatecoin())
+            newcids.push(await generatecoin())
         }
 
-        await chrome.tabs.sendMessage(tabId, { type: "injectcoins", ids: newCoinIds })
+        await chrome.tabs.sendMessage(tabid, { type: "injectcoins", ids: newcids })
     }
 }
 main()

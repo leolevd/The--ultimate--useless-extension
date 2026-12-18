@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "The (ultimate) useless extension",
-  "version": "0.2.2",
+  "version": "0.2.6",
   "description": "This.... Is useless. Too useless.",
   "action": {
     "default_popup": "popup.html"
