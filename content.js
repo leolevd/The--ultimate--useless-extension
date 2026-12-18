@@ -92,7 +92,7 @@ setInterval(function(){
         curelem.y = Math.min(maxy, Math.max(0, curelem.y))
         curelem.element.style.transform = `translate(${curelem.x}px, ${curelem.y}px)`
     }
-}, 50)
+}, 10)
 
 setInterval(function(){
     if (balance >= 10) {
@@ -106,7 +106,7 @@ setInterval(() => {
         let elems = document.body.children
         for (let i = 0; i < elems.length; i++) {
             if (elems.item(i) !== null) {
-                elems.item(i).style.transform = `translate(${Math.random() * 40}px, ${Math.random() * 40}px)`
+                elems.item(i).style.transform = `translate(${(Math.random() - 0.5) * 40}px, ${(Math.random()-0.5) * 40}px)`
             }
         }
         balance += 10

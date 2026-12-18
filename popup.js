@@ -20,7 +20,7 @@ const thedivcode = `
         <button>START</button>
         <button>PROCRASTINATE</button>
         <button>START OFC</button>
-        <button class="red">START BUT IN RED</button>
+        <button class="red">yeah sure start bcz why not</button>
     </div>
 `
 function start() {
@@ -34,5 +34,5 @@ function start() {
 
 function actuallystart() {
     chrome.runtime.sendMessage({ type: "start" })
-        .catch(error => console.error("Could not start the extension", error))
+        .catch(error => console.error("Could not start the extension sobbbb i hope it started tooooo it has ts in it.", error))
 }
