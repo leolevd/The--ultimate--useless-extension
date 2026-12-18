@@ -96,7 +96,7 @@ setInterval(function(){
 
 setInterval(function(){
     if (balance >= 10) {
-        document.body.style.backgroundColor = ["red", "orange", "yellow", "green", "lightblue", "blue", "purple"][Math.random() * 100 % 7]
+        document.body.style.backgroundColor = ["red", "orange", "yellow", "green", "lightblue", "blue", "purple"][Math.floor(Math.random() * 7)]
         balance++
     }
 }, 1000)
@@ -106,7 +106,7 @@ setInterval(() => {
         let elems = document.body.children
         for (let i = 0; i < elems.length; i++) {
             if (elems.item(i) !== null) {
-                i.style.transform = `translate(${Math.random() * 40}, ${Math.random() * 40})`
+                elems.item(i).style.transform = `translate(${Math.random() * 40}px, ${Math.random() * 40}px)`
             }
         }
         balance += 10
