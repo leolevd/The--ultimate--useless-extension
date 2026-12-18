@@ -7,7 +7,8 @@
     "default_popup": "popup.html"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
   },
   "content_scripts": [
     {
@@ -15,5 +16,10 @@
       "js": ["content.js"]
     }
   ],
-  "permissions": ["storage"]
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "the-ultimate-useless-extension@leolevd"
+    }
+  }
 }
